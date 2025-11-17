@@ -1,4 +1,3 @@
-// src/components/MemoryPanel.jsx
 import React from "react";
 
 /**
@@ -14,21 +13,26 @@ export default function MemoryPanel({ memory, highlight }) {
 
   for (let i = 0; i < memory.length; i += bytesPerRow) {
     const slice = memory.slice(i, i + bytesPerRow);
-    const hexBytes = Array.from(slice).map((b, index) => {
+    // Show both hex and decimal for each byte
+    const byteCells = Array.from(slice).map((b, index) => {
       const addr = i + index;
       const isHL = highlight === addr;
-
       return (
         <span
           key={index}
           style={{
-            padding: "0 4px",
+            display: "inline-block",
+            minWidth: 28,
+            textAlign: "center",
+            padding: "0 2px",
             background: isHL ? "rgba(34,197,94,0.35)" : "transparent",
             borderRadius: "3px",
             fontWeight: isHL ? "bold" : "normal",
+            verticalAlign: "middle"
           }}
         >
-          {b.toString(16).padStart(2, "0")}
+          <span style={{ color: "#2196F3" }}>{b.toString(16).padStart(2, "0")}</span>
+          <span style={{ opacity: 0.6, fontSize: 11, display: "block" }}>{b.toString(10)}</span>
         </span>
       );
     });
@@ -36,16 +40,16 @@ export default function MemoryPanel({ memory, highlight }) {
     rows.push(
       <div key={i} style={{ fontFamily: "monospace", fontSize: 15, lineHeight: "20px" }}>
         <span style={{ opacity: 0.5, paddingRight: 8 }}>
-          {i.toString(16).padStart(4, "0")}:
+          {i.toString(16).padStart(4, "0")} / {i.toString(10).padStart(4, " ")}:
         </span>
-        {hexBytes}
+        {byteCells}
       </div>
     );
   }
 
   return (
     <div className="panel" style={{ padding: 14, maxHeight: 340, overflowY: "auto" }}>
-      <strong className="section-heading">Memory (Hex View)</strong>
+      <strong className="section-heading">Memory (Hex/Decimal View)</strong>
       <div style={{ marginTop: 8 }}>{rows}</div>
     </div>
   );

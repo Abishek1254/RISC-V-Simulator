@@ -1,6 +1,5 @@
 // src/components/ControlPanel.jsx
 import React from "react";
-
 /**
  * Props:
  * - onLoad:   () => void           // Parse & load code into CPU
@@ -46,10 +45,7 @@ export default function ControlPanel({ onLoad, onRun, onStep, onReset, running, 
           ? "Running... ⚙️"
           : "Idle ⏸️"}
       </div>
-
       </div>
-
-      
     </div>
   );
 }
