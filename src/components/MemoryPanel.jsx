@@ -6,7 +6,8 @@ import React from "react";
  * - highlight: number | null           // Address to highlight (PC or last access)
  */
 export default function MemoryPanel({ memory, highlight }) {
-  if (!memory) return <div className="panel" style={{ padding: 12 }}>No memory allocated.</div>;
+  if (!memory) 
+  return <div className="panel" style={{ padding: 12 }}>No memory allocated.</div>;
 
   const rows = [];
   const bytesPerRow = 16;
@@ -36,7 +37,6 @@ export default function MemoryPanel({ memory, highlight }) {
         </span>
       );
     });
-
     rows.push(
       <div key={i} style={{ fontFamily: "monospace", fontSize: 15, lineHeight: "20px" }}>
         <span style={{ opacity: 0.5, paddingRight: 8 }}>
@@ -46,7 +46,6 @@ export default function MemoryPanel({ memory, highlight }) {
       </div>
     );
   }
-
   return (
     <div className="panel" style={{ padding: 14, maxHeight: 340, overflowY: "auto" }}>
       <strong className="section-heading">Memory (Hex/Decimal View)</strong>

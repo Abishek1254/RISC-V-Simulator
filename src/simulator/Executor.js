@@ -8,7 +8,7 @@ export default class Executor {
    * Execute one instruction on the provided CPU instance.
    * Returns true if execution should continue, false if halted/stopped.
    */
-  step(cpu) {
+  step(cpu)  {
     const instr = cpu.getCurrentInstruction();
     if (!instr) 
     return false;
@@ -151,7 +151,8 @@ export default class Executor {
       case "BEQ":
         if (r1 === r2) {
           cpu.pc = (cpu.pc + imm) >>> 0;
-        } else {
+        } 
+        else {
           cpu.nextPC();
         }
         break;

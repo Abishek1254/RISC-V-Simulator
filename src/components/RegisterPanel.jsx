@@ -8,17 +8,27 @@ import React from "react";
  * - highlight: number | null   // register index to highlight, e.g., 3 means x3
  */
 export default function RegisterPanel({ registers, pc, highlight }) {
-  if (!registers) return <div className="panel" style={{ padding: 12 }}>No registers allocated.</div>;
+  if (!registers)
+    return (
+      <div className="panel" style={{ padding: 12 }}>
+        No registers allocated.
+      </div>
+    );
+
+  // Format PC: decimal + hex
+  const hexPC = pc.toString(16).padStart(8, "0").toUpperCase();
 
   return (
-    <div className="panel"  style={{ padding: 12, maxHeight: 340, overflowY: "auto" }}>
+    <div className="panel" style={{ padding: 12, maxHeight: 340, overflowY: "auto" }}>
       <strong className="section-heading">Registers</strong>
 
+      {/* PC Display */}
       <div style={{ marginTop: 8, marginBottom: 8, fontFamily: "monospace" }}>
         <span style={{ opacity: 0.6, marginRight: 6 }}>PC:</span>
-        {pc.toString(16).padStart(4, "0")}
+        {pc} <span style={{ opacity: 0.5 }}>({"0x" + hexPC})</span>
       </div>
 
+      {/* Register list */}
       {registers.map((value, index) => {
         const isHL = highlight === index;
 
@@ -37,7 +47,7 @@ export default function RegisterPanel({ registers, pc, highlight }) {
             }}
           >
             <span style={{ opacity: 0.8 }}>x{index.toString().padStart(2, "0")}</span>
-            <span> {value} </span>
+            <span>{value}</span>
           </div>
         );
       })}

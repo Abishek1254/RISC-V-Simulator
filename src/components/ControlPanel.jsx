@@ -37,14 +37,6 @@ export default function ControlPanel({ onLoad, onRun, onStep, onReset, running, 
           Reset
         </button>
 
-        <div style={{ marginTop: 12, fontSize: 14, opacity: 0.8 }}>
-        Status:{" "}
-        {halted
-          ? "CPU Halted ✅"
-          : running
-          ? "Running... ⚙️"
-          : "Idle ⏸️"}
-      </div>
       </div>
     </div>
   );

@@ -43,7 +43,8 @@ export default class CPU {
       console.warn(`Unaligned PC: ${this.pc} (not multiple of 4)`);
     }
     const index = (this.pc >>> 2); // divide by 4
-    if (index < 0 || index >= this.program.length) return null;
+    if (index < 0 || index >= this.program.length) 
+    return null;
     return this.program[index];
   }
 
@@ -179,7 +180,6 @@ export default class CPU {
   readHalfwordUnsigned(byteAddress) {
     return this.loadHalfwordUnsigned(byteAddress);
   }
-
   // ---------------- Utility for UI ----------------
   // Snapshot for UI: return plain JS arrays so React components can render them safely
   getState() {
